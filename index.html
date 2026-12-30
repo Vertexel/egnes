@@ -733,8 +733,11 @@
         position: absolute;
         top: calc(100% + 8px);
         left: 0;
-        width: 340px;
+        width: 360px;
         max-width: calc(100vw - 24px);
+        max-height: min(72vh, 560px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
         background: var(--md-sys-color-surface-container-high);
         border: 1px solid var(--md-sys-color-outline-variant);
         border-radius: var(--md-sys-shape-corner-lg);

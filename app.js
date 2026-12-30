@@ -35,6 +35,21 @@
 
   const EGNES_MODELS = [
     {
+      id: 'egna-4-0',
+      name: 'Egna 4.0',
+      shortName: 'Egna 4.0',
+      hii: 19,
+      sizeMB: 55,
+      isDefault: false,
+      isLightweight: true,
+      localTopK: 1,
+      webHits: 6,
+      autoReadPages: 1,
+      crawlHops: 1,
+      depthLabel: 'Basic tasks',
+      description: 'Lightweight model meant for basic tasks only (1-page fast check).',
+    },
+    {
       id: 'egnes-7-buttercream',
       name: 'Egnes 7.0 Buttercream',
       shortName: 'Buttercream',
@@ -118,6 +133,62 @@
       depthLabel: 'Deep research',
       description: 'Maximum 3-hop unrestricted web crawl (14 full pages) + deep verification.',
     },
+    {
+      id: 'egnes-zen-072',
+      name: 'Egnes Zen-0.72',
+      shortName: 'Zen-0.72',
+      hii: 188,
+      sizeMB: 910,
+      isDefault: false,
+      localTopK: 16,
+      webHits: 75,
+      autoReadPages: 18,
+      crawlHops: 3,
+      depthLabel: 'Ultra research',
+      description: 'Deep 3-hop unrestricted web crawl (18 full pages) with cross-site verification.',
+    },
+    {
+      id: 'egnes-zen-075',
+      name: 'Egnes Zen-0.75',
+      shortName: 'Zen-0.75',
+      hii: 201,
+      sizeMB: 922,
+      isDefault: false,
+      localTopK: 18,
+      webHits: 85,
+      autoReadPages: 20,
+      crawlHops: 3,
+      depthLabel: 'Apex Zen',
+      description: 'High-depth 3-hop crawl (20 full pages) with strong multi-source corroboration.',
+    },
+    {
+      id: 'egnes-zenpure',
+      name: 'Egnes Zenpure',
+      shortName: 'Zenpure',
+      hii: 207,
+      sizeMB: 950,
+      isDefault: false,
+      localTopK: 20,
+      webHits: 95,
+      autoReadPages: 24,
+      crawlHops: 3,
+      depthLabel: 'Pure synthesis',
+      description: 'Pure 3-hop open-web research (24 full pages) with strict citation hygiene.',
+    },
+    {
+      id: 'egnes-7-4-cake',
+      name: 'Egnes 7.4 Cake',
+      shortName: 'Cake',
+      hii: 555,
+      sizeMB: 970,
+      isDefault: false,
+      localTopK: 24,
+      webHits: 120,
+      autoReadPages: 30,
+      crawlHops: 4,
+      depthLabel: 'Flagship',
+      description: 'Flagship 4-hop unrestricted crawler (30 full pages) + deepest verification.',
+    },
   ];
 
   const DEFAULT_MODEL_ID = 'egnes-7-power';
@@ -151,8 +222,8 @@
     liveWebEnabled: true,
     deepBrowseEnabled: true,
     unrestrictedCrawl: true,
-    autoReadPagesOverride: 0, // 0 = model default (3..14 pages)
-    crawlMaxHopsOverride: 0, // 0 = model default (1..3 hops)
+    autoReadPagesOverride: 0, // 0 = model default (1..30 pages)
+    crawlMaxHopsOverride: 0, // 0 = model default (1..4 hops)
     crawlConcurrency: 4,
     maxPageBytes: 0, // 0 = unlimited bytes per page
     useUniversalReader: true,
@@ -1472,7 +1543,7 @@
     if (/^(calc|calculate|compute|math|solve|eval|diff|derivative|d\/dx|integrate|integral|factor|convert)\b/i.test(low) || (/=/.test(q) && /[a-z]/i.test(q) && /[\d+\-*/^]/.test(q)) || /^[0-9.\s+\-*/%^()!]+$/.test(low) || /\b0x[0-9a-f]+\b|\b0b[01]+\b/i.test(low) || convertUnits(q) !== null || safeEvalMath(q) !== null) return 'math';
     if (extractNumberList(q).length >= 4) return 'pattern';
     if (/(byte|utf-?8|hex dump|how many bytes)/i.test(low)) return 'byte_inspect';
-    if (/(egnes|buttercream|chantilli|condense|violin|zen-0\.64|how do you work)/i.test(low)) return 'self_info';
+    if (/(egnes|egna|buttercream|chantilli|condense|violin|zen-0\.64|zen-0\.72|zen-0\.75|zenpure|7\.4 cake|how do you work)/i.test(low)) return 'self_info';
     if (/(obscure|underrated|hidden gem|lesser[- ]known|nobody knows|small forum|alternative to|alternatives)/i.test(low)) return 'obscure_tools';
     if (/\b(write(?!-ahead)|code|function|script|snippet|implement|regex|debounce|throttle|lru)\b/i.test(low) && !/^(how|why|what|when|where|who|explain)\b/i.test(low)) return 'code_gen';
     return 'web_search';
@@ -1574,8 +1645,8 @@
       bucket: 'core',
       niche: true,
       title: 'How Egnes browses the whole internet (honest architecture)',
-      tags: ['egnes', 'architecture', 'bytes', 'github pages', 'specs', 'buttercream', 'chantilli', 'condense', 'violin', 'power', 'zen'],
-      summary: 'Transparent overview of Egnes’s 17 live open-web engines, universal URL reader, 6 model profiles, and hardware target.',
+      tags: ['egnes', 'egna', 'architecture', 'bytes', 'github pages', 'specs', 'buttercream', 'chantilli', 'condense', 'violin', 'power', 'zen', 'zenpure', 'cake'],
+      summary: 'Transparent overview of Egnes’s 17 live open-web engines, universal URL reader, 11 model profiles, and hardware target.',
       body:
         'Egnes runs in a single vanilla JavaScript file (`app.js`) + `index.html` with zero React, zero separate CSS files, zero external libraries, zero subscriptions, and zero length caps.\n\n' +
         '**Configured Target Profile**\n' +
@@ -1585,7 +1656,7 @@
         '**Live Whole-Web Browsing Stack (100% client-side, CORS-verified)**\n' +
         '- Searches **17 real open-web engines**: Wiby Indie Web, DuckDuckGo IA, Lemmy Fediverse (including Lobste.rs mirrors), Hacker News Stories & Comments, Internet Archive, OpenAlex (250M+ papers), CrossRef, PubMed, Wikipedia, Wikidata, Wiktionary, Wikibooks, Stack Exchange topic network, GitHub Indie Repos, DEV.to, and Open Library.\n' +
         '- **Universal Webpage Reader**: Direct `fetch()` with fallback to `r.jina.ai` lets Egnes open and read almost **any public `http`/`https` webpage on the internet**, extract matching passages and outbound links, and hop from link to link right inside chat.\n' +
-        '- **No Lies**: Static browsers cannot embed 700–877 MB neural weights inside a single GitHub Pages JS file, so Egnes honestly reports every exact URL, fetched byte count, and any site that blocks automated reading.',
+        '- **No Lies**: Static browsers cannot embed 55–970 MB neural weights inside a single GitHub Pages JS file, so Egnes honestly reports every exact URL, fetched byte count, and any site that blocks automated reading.',
       sources: [],
     },
     {
@@ -2942,8 +3013,10 @@
       parts.push(`No verified match found for **“${userText.slice(0, 120)}”**. Enable **Whole web** and **Deep browse** below, or paste any website domain or \`https://\` URL to crawl it directly.`);
     }
 
-    if (model.id === 'egnes-zen-064' && settings.verbosity !== 'concise' && sources.length) {
-      parts.push(`> Verification (Zen-0.64): Synthesized strictly from live webpages crawled this turn (${formatBytes(retrievalBytes)} total web bytes across ${new Set(sources.map((s) => getDomainOf(s.url)).filter(Boolean)).size} domains).`);
+    if (model.hii >= 115 && settings.verbosity !== 'concise' && sources.length) {
+      parts.push(`> Verification (${model.shortName}): Synthesized strictly from live webpages crawled this turn (${formatBytes(retrievalBytes)} total web bytes across ${new Set(sources.map((s) => getDomainOf(s.url)).filter(Boolean)).size} domains).`);
+    } else if (model.isLightweight && settings.verbosity !== 'concise') {
+      parts.push(`> Note (${model.name}): Lightweight 55 MB profile tuned for basic tasks only.`);
     }
 
     if (settings.showProfileSpecsInReply) {

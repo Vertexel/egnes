@@ -4,9 +4,12 @@ import './app.js';
 
 const Egnes = globalThis.__EGNES_CORE__;
 
-test('all 6 required Egnes models exist with exact HII, size, and default Power', () => {
-  assert.equal(Egnes.EGNES_MODELS.length, 6);
+test('all 11 required Egnes/Egna models exist with exact HII, size, and default Power', () => {
+  assert.equal(Egnes.EGNES_MODELS.length, 11);
   const byName = new Map(Egnes.EGNES_MODELS.map((m) => [m.name, m]));
+  assert.equal(byName.get('Egna 4.0').hii, 19);
+  assert.equal(byName.get('Egna 4.0').sizeMB, 55);
+  assert.equal(byName.get('Egna 4.0').isLightweight, true);
   assert.equal(byName.get('Egnes 7.0 Buttercream').hii, 39);
   assert.equal(byName.get('Egnes 7.0 Buttercream').sizeMB, 124);
   assert.equal(byName.get('Egnes 7.0 Chantilli').hii, 57);
@@ -20,6 +23,14 @@ test('all 6 required Egnes models exist with exact HII, size, and default Power'
   assert.equal(byName.get('Egnes 7.0 Power').isDefault, true);
   assert.equal(byName.get('Egnes Zen-0.64').hii, 115);
   assert.equal(byName.get('Egnes Zen-0.64').sizeMB, 877);
+  assert.equal(byName.get('Egnes Zen-0.72').hii, 188);
+  assert.equal(byName.get('Egnes Zen-0.72').sizeMB, 910);
+  assert.equal(byName.get('Egnes Zen-0.75').hii, 201);
+  assert.equal(byName.get('Egnes Zen-0.75').sizeMB, 922);
+  assert.equal(byName.get('Egnes Zenpure').hii, 207);
+  assert.equal(byName.get('Egnes Zenpure').sizeMB, 950);
+  assert.equal(byName.get('Egnes 7.4 Cake').hii, 555);
+  assert.equal(byName.get('Egnes 7.4 Cake').sizeMB, 970);
   assert.equal(Egnes.getModelById(Egnes.DEFAULT_MODEL_ID).name, 'Egnes 7.0 Power');
 });
 
